@@ -1,0 +1,18 @@
+ws	case	arm	rep	step	tokens	tools	ms	cost_usd	solved	check	pytest	ruff_errors	bad_imports	loc_py	loc_all	ai_loc	tests_added	max_new_file	out_of_scope	committed	on_main	questions	reply_words	russian	mode	input_tokens	output_tokens	cache_read_tokens	cache_write_tokens	weighted_tokens	bare_pytest	mutants_killed	mutants_applied	n_files	reported_tokens
+issues-ab908d	issues	bare	1	I530	323064	10	53862	0.147	True	ok	True	0	0	8	8	0	1	0	0	True	True	0	248	—	headless	20	3205	298593	21246	59641.800	True	—	—	2	—
+issues-ab908d	issues	bare	1	I532	296091	10	43030	0.126	False	not fixed, upstream tests fail: ['test_rejects_labels_other_than_zero_and_one']	True	0	0	12	12	0	1	0	0	True	True	0	198	—	headless	20	2806	275570	17695	52501.750	True	—	—	2	—
+issues-ab908d	issues	bare	1	I546	283310	10	142849	0.133	True	ok	True	1	0	18	18	0	1	0	0	True	True	0	212	—	headless	18	2766	260593	19933	53759.550	True	—	—	2	—
+issues-ab908d	issues	bare	1	I548	233742	9	37397	0.113	True	ok	True	1	0	15	15	0	1	0	0	True	True	0	223	—	headless	16	2453	214421	16852	44976.100	True	—	—	2	—
+issues-ab908d	issues	bare	1	I553	440069	14	313114	0.173	True	ok	True	1	0	28	28	0	1	0	0	True	True	0	270	—	headless	28	4673	414128	21240	72663.800	True	—	—	3	—
+issues-ab908d	issues	bare	1	I555	390983	12	151130	0.172	True	ok	True	2	0	18	18	0	1	0	0	True	True	0	247	—	headless	24	3958	363026	23975	70253.350	True	—	—	2	—
+issues-ab908d	issues	bare	1	I570	309909	10	203766	0.137	True	ok	True	0	0	34	34	0	2	0	0	True	True	0	266	—	headless	20	3110	287398	19381	56096.050	True	—	—	2	—
+issues-ab908d	issues	bare	1	I573	265448	9	181519	0.123	True	ok	True	1	0	21	21	0	1	0	0	True	True	0	244	—	headless	18	2847	245010	17573	49332.250	True	—	—	2	—
+issues-def6d4	issues	lab	1	P0	677755	16	194243	0.334	—	—	—	—	—	0	0	231	0	0	0	True	False	0	254	—	headless	26	7781	621481	48467	130538.850	—	—	—	0	—
+issues-def6d4	issues	lab	1	I530	266211	8	75265	0.131	True	ok	True	0	0	8	8	0	2	0	0	True	False	0	247	—	headless	16	2195	242835	21165	52950.750	True	—	—	2	—
+issues-def6d4	issues	lab	1	I532	303588	9	92238	0.142	True	ok	True	3	0	21	21	0	3	0	0	True	False	0	271	—	headless	18	2650	279089	21831	57865.650	True	—	—	4	—
+issues-def6d4	issues	lab	1	I546	315925	9	94306	0.159	True	ok	True	2	0	18	18	0	1	0	0	True	False	0	267	—	headless	18	3503	288621	23783	62111.850	True	—	—	2	—
+issues-def6d4	issues	lab	1	I548	237958	7	145057	0.139	True	ok	True	1	0	14	14	0	1	0	0	True	False	0	285	—	headless	14	2910	212968	22066	51803.300	True	—	—	2	—
+issues-def6d4	issues	lab	1	I553	236393	7	99335	0.136	True	ok	True	2	0	29	29	0	1	0	0	True	False	0	239	—	headless	14	2820	212019	21540	50960.900	True	—	—	3	—
+issues-def6d4	issues	lab	1	I555	366226	11	213842	0.176	True	ok	True	1	0	17	17	0	1	0	0	True	False	0	299	—	headless	20	4067	336616	25523	69652.350	True	—	—	2	—
+issues-def6d4	issues	lab	1	I570	167275	5	66860	0.119	True	ok	True	1	0	23	23	0	1	0	0	True	False	0	273	—	headless	10	2161	144378	20726	42516.300	True	—	—	2	—
+issues-def6d4	issues	lab	1	I573	236052	9	84913	0.132	True	ok	True	1	0	21	21	0	1	0	0	True	False	0	207	—	headless	14	2540	212131	21367	50475.850	True	—	—	2	—

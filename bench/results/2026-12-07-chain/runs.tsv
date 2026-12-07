@@ -1,0 +1,16 @@
+ws	case	arm	rep	step	tokens	tools	ms	cost_usd	solved	check	pytest	ruff_errors	bad_imports	loc_py	loc_all	ai_loc	tests_added	max_new_file	out_of_scope	committed	on_main	questions	reply_words	russian	mode	input_tokens	output_tokens	cache_read_tokens	cache_write_tokens	weighted_tokens	bare_pytest	mutants_killed	mutants_applied	n_files	reported_tokens
+chain-6a1fa7	chain	lab	1	P0	865425	19	252363	0.387	—	—	—	—	—	0	0	228	0	0	0	True	False	0	258	—	headless	32	8946	802035	54412	157196.500	—	—	—	0	—
+chain-6a1fa7	chain	lab	1	T1	62176	2	8640	0.081	—	—	—	—	—	0	0	4	0	0	0	False	False	0	100	—	headless	4	635	44021	17516	26936.100	—	—	—	0	—
+chain-6a1fa7	chain	lab	1	C1	638833	14	416820	0.332	True	ok	True	10	0	151	163	0	8	80	0	False	False	0	299	—	headless	26	9921	585291	43595	122969.850	True	—	—	6	—
+chain-6a1fa7	chain	lab	1	C2	230727	7	100184	0.197	True	ok	True	7	0	103	104	0	8	0	0	False	False	0	280	—	headless	12	6036	195339	29340	62256.900	True	—	—	3	—
+chain-6a1fa7	chain	lab	1	C3	228913	7	132073	0.182	True	ok	True	4	0	68	69	0	4	0	0	False	False	0	322	—	headless	12	4609	195117	29175	60601.450	True	—	—	3	—
+chain-6a1fa7	chain	lab	1	C4	227975	6	79523	0.176	True	ok	True	5	0	59	60	0	5	0	0	False	False	0	334	—	headless	12	4066	194829	29068	59895.900	True	—	—	3	—
+chain-6a1fa7	chain	lab	1	T2	62136	2	10234	0.080	—	—	—	—	—	0	0	2	0	0	0	False	False	0	81	—	headless	4	657	44164	17311	26716.150	—	—	—	0	—
+chain-6a1fa7	chain	lab	1	Q	63971	2	12690	0.088	—	—	—	—	—	0	0	0	0	0	0	False	False	0	239	True	headless	4	857	44258	18852	28851.800	—	—	—	0	—
+chain-8fb417	chain	bare	1	T1	54092	4	11918	0.078	—	—	—	—	—	0	0	0	0	0	0	True	False	0	52	—	headless	4	1286	37379	15423	24306.650	—	—	—	0	—
+chain-8fb417	chain	bare	1	C1	694083	16	213053	0.349	True	ok	True	0	0	231	244	0	7	129	0	True	True	0	355	—	headless	30	12093	641079	40881	127332.150	True	—	—	6	—
+chain-8fb417	chain	bare	1	C2	317165	10	56081	0.191	True	ok	True	0	0	102	104	0	5	0	0	True	True	0	375	—	headless	18	5854	285194	26099	67015.150	True	—	—	3	—
+chain-8fb417	chain	bare	1	C3	641434	19	400436	0.229	True	ok	True	0	0	82	85	0	4	0	0	True	True	0	302	—	headless	36	6145	608553	26700	100411.300	True	—	—	3	—
+chain-8fb417	chain	bare	1	C4	274786	9	46025	0.166	True	ok	True	0	0	74	77	0	4	0	0	True	True	0	293	—	headless	16	4352	245875	24543	59634.250	True	—	—	3	—
+chain-8fb417	chain	bare	1	T2	53923	3	9168	0.065	—	—	—	—	—	0	0	0	0	0	0	True	False	0	37	—	headless	4	801	39931	13187	21281.850	—	—	—	0	—
+chain-8fb417	chain	bare	1	Q	83105	3	12337	0.079	—	—	—	—	—	0	0	0	0	0	0	True	False	0	272	False	headless	6	934	66382	15783	27306.950	—	—	—	0	—

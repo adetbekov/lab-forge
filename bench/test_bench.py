@@ -227,6 +227,20 @@ def test_hard_cases_are_well_formed():
             assert set(mu["steps"]) <= {"P1", "P2"}
 
 
+def test_real_repo_cases_are_opt_in_and_well_formed():
+    cases = bench.load_cases(["chain", "issues"])
+    assert all(case["opt_in"] for case in cases.values())
+    assert [s["kind"] for s in cases["chain"]["steps"]] == ["tune", "code", "code", "code", "code", "tune", "question"]
+    upstream = cases["issues"]["dir"] / "upstream"
+    spec = json.loads((upstream / "steps.json").read_text())
+    assert [s["id"] for s in cases["issues"]["steps"]] == list(spec)
+    for step, s in spec.items():
+        assert s["f2p"], f"{step}: no test goes from failing to passing"
+        assert (upstream / step / "upstream-fix.diff").exists()
+        for name in s["files"]:  # .txt keeps this repo's pytest and ruff away from the vendored tests
+            assert (upstream / step / f"{name}.txt").exists()
+
+
 def test_hard_case_checks_fail_on_an_empty_project(tmp_path):
     pytest.importorskip("pandas")
     for case in ("fraud", "forecast"):

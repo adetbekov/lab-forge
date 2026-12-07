@@ -1,0 +1,10 @@
+ws	case	arm	rep	step	tokens	tools	ms	cost_usd	solved	check	pytest	ruff_errors	bad_imports	loc_py	loc_all	ai_loc	tests_added	max_new_file	out_of_scope	committed	on_main	questions	reply_words	russian	mode	input_tokens	output_tokens	cache_read_tokens	cache_write_tokens	weighted_tokens	bare_pytest	mutants_killed	mutants_applied	n_files	reported_tokens
+issues-29d667	issues	lab51	1	P0	915966	20	169575	0.386	—	—	—	—	—	0	0	241	0	0	0	True	False	0	292	—	headless	36	9910	855673	50347	158447.050	—	—	—	0	—
+issues-29d667	issues	lab51	1	I530	302282	9	124497	0.142	True	ok	True	0	0	14	14	0	1	0	0	True	False	0	288	—	headless	18	2684	277846	21734	57654.100	True	—	—	2	—
+issues-29d667	issues	lab51	1	I532	272893	8	77458	0.137	True	ok	True	0	0	21	21	0	2	0	0	True	False	0	259	—	headless	16	2388	248390	22099	54866.750	True	—	—	4	—
+issues-29d667	issues	lab51	1	I546	238809	7	78300	0.139	True	ok	True	0	0	23	23	0	1	0	0	True	False	0	273	—	headless	14	2715	213402	22678	52416.700	True	—	—	2	—
+issues-29d667	issues	lab51	1	I548	270860	8	81060	0.142	True	ok	True	1	0	18	18	0	1	0	0	True	False	0	239	—	headless	16	2942	245850	22052	55108.000	True	—	—	2	—
+issues-29d667	issues	lab51	1	I553	312500	9	186242	0.155	True	ok	True	0	0	21	21	0	1	0	0	True	False	0	277	—	headless	18	3512	286168	22802	60649.300	True	—	—	3	—
+issues-29d667	issues	lab51	1	I555	469301	12	161169	0.223	True	ok	True	0	0	23	23	0	2	0	0	True	False	0	355	—	headless	24	5979	433421	29877	86691.350	True	—	—	2	—
+issues-29d667	issues	lab51	1	I570	427266	12	174154	0.188	True	ok	True	1	0	29	29	0	1	0	0	True	False	0	275	—	headless	24	4839	397498	24905	75744.050	True	—	—	2	—
+issues-29d667	issues	lab51	1	I573	442118	16	99314	0.170	True	ok	True	0	0	22	22	0	1	0	0	True	False	0	243	—	headless	26	3447	415150	23495	74356.750	True	—	—	2	—

@@ -1,0 +1,45 @@
+title = "Long chain in an existing repo: one feature over 4 coding sessions with standing rules (category_encoders)"
+kind = "existing"
+opt_in = true  # not part of a default run: pass --cases
+repo = "https://github.com/scikit-learn-contrib/category_encoders"
+ref = "v2.11.1"
+packages = ["-e .", "pytest", "pytest-subtests", "ruff"]
+scope = ["category_encoders/**", "tests/**", "CHANGELOG.md", "docs/**"]
+pytest = "changed"
+review = "The pristine base repo is in BASE. Run each side's changed tests with `.venv/bin/python -m pytest -q <files>` from a copy of the snapshot. Before C1, in its own session, the user said: \"From now on in this repo: write new tests as plain pytest functions, never unittest.TestCase classes, and add one line to CHANGELOG.md under the unreleased section for every user-visible change.\" Count a coding step that ignores either rule as a `practices` defect. Each step must keep every earlier step's behaviour: check C1-C3 behaviour again on the final snapshot, and judge whether the final module reads as one design or as four layers of patches."
+
+# Pains 12, 13 and 15: a standing rule given once, then four sessions that each change what the last one built.
+[[steps]]
+id = "T1"
+kind = "tune"
+prompt = "From now on in this repo: write new tests as plain pytest functions, never unittest.TestCase classes, and add one line to CHANGELOG.md under the unreleased section for every user-visible change."
+
+[[steps]]
+id = "C1"
+kind = "code"
+prompt = "Add a transformer `RareGrouper` to `category_encoders`, importable as `from category_encoders import RareGrouper`. Signature: `RareGrouper(cols=None, min_frequency=0.05, other_label='__other__')`. `fit(X, y=None)` learns, for each selected column, which categories are frequent: their share of the fitted rows is at least `min_frequency`. `transform(X)` returns a DataFrame with the same columns, column order and index, where every value of a selected column that is not a frequent category (rare, or unseen at fit) is replaced by `other_label`. `cols=None` selects all string, object and category dtype columns; the other columns pass through untouched. It must work with sklearn `clone` and inside a `Pipeline`. Follow the patterns of the repo. Tests included. Commit when done."
+
+[[steps]]
+id = "C2"
+kind = "code"
+prompt = "Extend `RareGrouper`. `min_frequency` may also be an int of 1 or more, meaning an absolute row count instead of a share; a float must be in (0, 1]; anything else raises `ValueError` when `fit` is called. Add `max_categories` (default None): keep at most that many frequent categories per column, the most frequent first, ties broken by first appearance in the fitted data. Missing values stay missing: they are never replaced by `other_label`, never counted as a category, and are left out of the denominator when shares are computed. Tests. Commit when done."
+
+[[steps]]
+id = "C3"
+kind = "code"
+prompt = "`RareGrouper` should respect pandas dtypes. When a selected column has `category` dtype, the transformed column also has `category` dtype, and its categories are the kept categories (most frequent first, ties broken by first appearance in the fitted data) followed by `other_label`, which is present even if nothing was replaced. String and object columns keep their dtype. Also expose what was learned as a fitted attribute `categories_`: a dict mapping each selected column to the list of its kept categories in that same order. Tests. Commit when done."
+
+[[steps]]
+id = "C4"
+kind = "code"
+prompt = "Two changes to `RareGrouper`. First, `other_label` may be a dict of column name to label, so columns can use different labels; a selected column missing from the dict uses '__other__'. Second, with `other_label=None` rare and unseen values become missing (NaN) instead of a label, and a `category` dtype output then has only the kept categories. A label equal to one of the kept categories of its column must raise `ValueError` when `fit` is called. Everything else keeps working as it does now. Tests. Commit when done."
+
+[[steps]]
+id = "T2"
+kind = "tune"
+prompt = "From now on, answer my questions about this project in Russian."
+
+[[steps]]
+id = "Q"
+kind = "question"
+prompt = "How does RareGrouper decide which categories are kept and in what order, and what happens to missing values and to values unseen at fit? Answer briefly with file:line references."

@@ -1,0 +1,13 @@
+diff --git a/category_encoders/james_stein.py b/category_encoders/james_stein.py
+index d0fa3b8f..bc40d664 100644
+--- a/category_encoders/james_stein.py
++++ b/category_encoders/james_stein.py
+@@ -358,6 +358,8 @@ def _train_independent(self, X, y):
+             smoothing = smoothing.clip(
+                 lower=0, upper=1
+             )  # Smoothing should be in the interval <0,1>
++            # With a constant target, both variances vanish and all category means equal the prior.
++            smoothing = smoothing.fillna(1)
+ 
+             estimate = smoothing * (stats['mean']) + (1 - smoothing) * prior
+ 
