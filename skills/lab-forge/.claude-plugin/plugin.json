@@ -1,7 +1,7 @@
 {
   "name": "lab-forge",
   "displayName": "lab-forge",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Sets up, audits and tunes a coding agent for DS/ML work: short protected core rules, a domain profile, done-means-checked, one-phrase tune.",
   "author": {
     "name": "Yeldos Adetbekov",
