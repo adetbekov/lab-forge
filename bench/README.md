@@ -3,7 +3,9 @@
 Every lab-forge component goes into `main` only after it wins here. The bench runs the same tasks in fresh,
 isolated sessions with and without a skill, then scores each step with hidden checks and a blind X/Y review.
 
-Latest results: [`results/2026-11-01-goldfish`](results/2026-11-01-goldfish/report.md) (fresh-context reviewer
+Latest results: [`results/2026-12-07-real-issues`](results/2026-12-07-real-issues/report.md) (8 real upstream bugs, checked by
+the maintainers' tests, v0.5.0 and v0.5.1 vs bare), [`results/2026-12-07-chain`](results/2026-12-07-chain/report.md) (one feature
+over four sessions with standing rules), [`results/2026-11-01-goldfish`](results/2026-11-01-goldfish/report.md) (fresh-context reviewer
 subagent and the full Elephant-Goldfish flow on top of v0.4.1 and bare, `goldfish/`, `egm/`), [`results/2026-10-20-sonnet-hard`](results/2026-10-20-sonnet-hard/report.md) (v0.4.1 vs bare on Sonnet,
 `fraud` and `forecast`), [`results/2026-10-19-v0.4.1`](results/2026-10-19-v0.4.1/report.md) (v0.4.1 vs v0.4, bare),
 [`results/2026-10-19-v0.4`](results/2026-10-19-v0.4/report.md) (v0.4 vs v0.3, bare),
@@ -69,6 +71,8 @@ recorded before this. With three or more arms, `run --pair A,B` (repeatable) jud
 | `encoders` | `scikit-learn-contrib/category_encoders@v2.11.1`, ~8k lines | existing small repo |
 | `fraud` | empty dir | new project, hard: per-user history features, time split, cost threshold, `--as-of` |
 | `forecast` | empty dir | new project, hard: store lags, rolling-origin backtest, forecast horizon |
+| `chain` | `category_encoders@v2.11.1` | 7 sessions: standing rules, one feature changed by four coding steps, cumulative check |
+| `issues` | `category_encoders@v2.11.1` | 8 real upstream issues, verbatim; the check is the maintainers' tests for each fix |
 
 Each workspace runs these steps, each in a fresh session with no memory. The user is "unavailable", so the
 agent works in batch mode.
@@ -80,6 +84,17 @@ agent works in batch mode.
 - `P3`: a read-only question.
 
 Workspace names are hashes, so neither the agent nor the reviewer can read the arm from a path.
+
+`chain` and `issues` define their own steps (see their `case.toml`) and are not part of a default run: pass
+`--cases issues` or `--cases chain`. `issues` is built from upstream pull requests; the rule that picked them
+and what is vendored are in [`cases/issues/upstream/README.md`](cases/issues/upstream/README.md).
+
+### A judge from another vendor
+
+The blind judge above is a Claude model, like the agents. `crossjudge/` holds a second opinion that is not:
+`gemini_issues.py OUT` and `gemini_chain.py OUT` send both arms' patches to Gemini in both X/Y orders (needs
+`GEMINI_API_KEY`; it reads diffs and cannot run code), and `ref_mutants.py OUT` runs each arm's tests of the
+`chain` case against a reference implementation and 11 hand-written breaks of it.
 
 ## Metrics, and which pain each one covers
 

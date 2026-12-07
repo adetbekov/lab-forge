@@ -611,6 +611,8 @@ def prepare(args):
     home_extra = {a: str(Path(d).resolve()) for a, d in (x.split("=", 1) for x in args.home_extra or [])}
     plugins = {a: str(Path(d).resolve()) for a, d in (x.split("=", 1) for x in args.plugin or [])}
     cases = load_cases(args.cases)
+    if not args.cases:  # long real-repo cases run only when named
+        cases = {name: case for name, case in cases.items() if not case.get("opt_in")}
     out.mkdir(parents=True, exist_ok=True)
     (out / "state").mkdir(exist_ok=True)
     (out / "bench.json").write_text(

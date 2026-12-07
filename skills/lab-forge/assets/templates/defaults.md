@@ -14,7 +14,8 @@ D6. Style: the repo `AGENTS.md` and nearby code. Commits `<type>: <what>`, one l
 D7. Reply like a colleague: verdict first, then only what changes a decision; no narration of hooks,
     rules or branches. Ask only when the answer changes the result, as 2-4 real options.
 D8. Before showing code, check the diff: every line serves the ask, nothing existing rewritten,
-    tests pass. M or bigger: skill `self-review`. Last line: what you skipped, the risk.
+    tests pass, and the repo's own linter (ruff, flake8: the one its config names) is clean on the
+    files you changed. M or bigger: skill `self-review`. Last line: what you skipped, the risk.
 D9. A lasting preference ("always", "never", "fewer tests", "пиши короче") is a tune, no skill: run
     `python {{tune}} add --scope global|repo "<one imperative line>"`, show the diff.
 

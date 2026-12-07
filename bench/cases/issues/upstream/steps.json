@@ -1,0 +1,256 @@
+{
+ "I530": {
+  "pr": 531,
+  "issue": 530,
+  "files": [
+   "test_james_stein.py"
+  ],
+  "f2p": [
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_constant_target_independent"
+  ],
+  "p2p": [
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_continuous_target",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_continuous_target_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_continuous_target_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_identifiers_large_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_identifiers_small_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_large_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_large_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_small_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_small_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_small_samples_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_small_samples_independent",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_zero_variance",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_beta_model_golden_values",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_binary_model_golden_values",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_independent_model_golden_values",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_pooled_model_golden_values"
+  ]
+ },
+ "I532": {
+  "pr": 533,
+  "issue": 532,
+  "files": [
+   "test_james_stein.py",
+   "test_woe.py"
+  ],
+  "f2p": [
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_binary_model_rejects_labels_other_than_zero_and_one",
+   "tests._up_test_woe.TestWeightOfEvidenceEncoder::test_rejects_labels_other_than_zero_and_one"
+  ],
+  "p2p": [
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_continuous_target",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_continuous_target_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_continuous_target_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_identifiers_large_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_identifiers_small_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_large_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_large_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_small_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_small_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_small_samples_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_small_samples_independent",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_zero_variance",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_beta_model_golden_values",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_binary_model_golden_values",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_independent_model_golden_values",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_pooled_model_golden_values",
+   "tests._up_test_woe.TestWeightOfEvidenceEncoder::test_expect_calculated_properly",
+   "tests._up_test_woe.TestWeightOfEvidenceEncoder::test_fit_does_not_mutate_input",
+   "tests._up_test_woe.TestWeightOfEvidenceEncoder::test_handle_missing_value",
+   "tests._up_test_woe.TestWeightOfEvidenceEncoder::test_ordinal_encoding_does_not_copy_twice",
+   "tests._up_test_woe.TestWeightOfEvidenceEncoder::test_ordinal_helper_encoder_remains_fitted",
+   "tests._up_test_woe.TestWeightOfEvidenceEncoder::test_transform_reuses_the_transformer_api_copy",
+   "tests._up_test_woe.TestWeightOfEvidenceEncoder::test_unknown_value_is_zero",
+   "tests._up_test_woe.TestWeightOfEvidenceEncoder::test_woe"
+  ]
+ },
+ "I546": {
+  "pr": 547,
+  "issue": 546,
+  "files": [
+   "test_james_stein.py"
+  ],
+  "f2p": [
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_binary_model_fits_do_not_share_state"
+  ],
+  "p2p": [
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_continuous_target",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_continuous_target_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_continuous_target_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_identifiers_large_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_identifiers_small_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_large_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_large_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_small_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_ids_small_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples_beta",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_large_samples_pooled",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_small_samples_binary",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_small_samples_independent",
+   "tests._up_test_james_stein.TestJamesSteinEncoder::test_zero_variance",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_beta_model_golden_values",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_binary_model_golden_values",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_independent_model_golden_values",
+   "tests._up_test_james_stein.TestJamesSteinHardening::test_pooled_model_golden_values"
+  ]
+ },
+ "I548": {
+  "pr": 550,
+  "issue": 548,
+  "files": [
+   "test_rankhot.py"
+  ],
+  "f2p": [
+   "tests._up_test_rankhot.TestRankHotEncoder::test_inverse_transform_cols_not_in_frame_order"
+  ],
+  "p2p": [
+   "tests._up_test_rankhot.TestRankHotEncoder::test_categorical_naming",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_handle_missing_ignore",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_handle_missing_ignore_inverse_transform",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_handle_missing_value_still_gets_own_column",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_handle_nan_value",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_handle_pandas_categorical",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_invariant",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_inverse_transform",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_na_categorical",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_order",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_unknown_value",
+   "tests._up_test_rankhot.TestRankHotHardening::test_inverse_round_trip_preserves_values_and_input",
+   "tests._up_test_rankhot.TestRankHotHardening::test_unknown_rank_row_decodes_to_nan"
+  ]
+ },
+ "I553": {
+  "pr": 554,
+  "issue": 553,
+  "files": [
+   "test_ordinal.py"
+  ],
+  "f2p": [
+   "tests._up_test_ordinal::test_no_pandas4_warnings[GrayEncoder]",
+   "tests._up_test_ordinal::test_no_pandas4_warnings[OrdinalEncoder]"
+  ],
+  "p2p": [
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_custom_mapping",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_default_index_start_is_one",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_handle_missing_have_nan_fit_time_expect_as_category",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_handle_missing_have_nan_transform_time_expect_negative_2",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_handle_unknown_have_new_value_expect_negative_1",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_handle_unknown_have_new_value_expect_negative_1_categorical",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_index_start_zero",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_integers_are_encoded",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_inverse_transform_handle_missing_value",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_inverse_transform_missing_and_unknown_return_nan",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_inverse_transform_missing_return_nan",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_inverse_transform_missing_value",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_inverse_transform_unknown_value",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_inverse_with_mapping",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_nan_and_none_is_encoded_the_same",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_nan_in_training",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_no_gaps",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_ordinal",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_ordinal_dist",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_pandas_categorical",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_timestamp",
+   "tests._up_test_ordinal.TestOrdinalEncoder::test_validate_mapping",
+   "tests._up_test_ordinal.TestOrdinalMutationHardening::test_inverse_transform_accepts_arraylike_input",
+   "tests._up_test_ordinal.TestOrdinalMutationHardening::test_inverse_transform_does_not_mutate_encoded_input",
+   "tests._up_test_ordinal.TestOrdinalMutationHardening::test_inverse_transform_round_trip_emits_no_warning_on_clean_data",
+   "tests._up_test_ordinal.TestOrdinalMutationHardening::test_inverse_transform_warns_when_unknown_values_were_imputed"
+  ]
+ },
+ "I555": {
+  "pr": 556,
+  "issue": 555,
+  "files": [
+   "test_target_encoder.py"
+  ],
+  "f2p": [
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_dataframe_missing_values_under_several_parents",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_with_missing_values_does_not_depend_on_row_order"
+  ],
+  "p2p": [
+   "tests._up_test_target_encoder.TestTargetEncoder::test_fit",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_fit_transform",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_fit_transform_with_nan",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_handle_missing_value",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_handle_unknown_value",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchical_part_named_cols",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchical_smoothing",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchical_smoothing_multi",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_columnwise_compass",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_columnwise_missing_level",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_columnwise_postcodes",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_error",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_mapping_cols_missing",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_mapping_no_cols",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_multi_level",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_no_mapping",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_pandas_index",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_single_mapping",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_hierarchy_with_scikit_learn_column_transformer",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_target_encoder",
+   "tests._up_test_target_encoder.TestTargetEncoder::test_trivial_hierarchy"
+  ]
+ },
+ "I570": {
+  "pr": 571,
+  "issue": 570,
+  "files": [
+   "test_encoders.py"
+  ],
+  "f2p": [
+   "tests._up_test_encoders.TestEncoders::test_transform_ndarray_matches_dataframe_after_dataframe_fit",
+   "tests._up_test_encoders.TestEncoders::test_transform_ndarray_preserves_unknown_categorical_error"
+  ],
+  "p2p": [
+   "tests._up_test_encoders.TestEncoders::test_cols_all_case_insensitive",
+   "tests._up_test_encoders.TestEncoders::test_columns",
+   "tests._up_test_encoders.TestEncoders::test_inverse_numeric",
+   "tests._up_test_encoders.TestEncoders::test_inverse_numpy",
+   "tests._up_test_encoders.TestEncoders::test_inverse_transform",
+   "tests._up_test_encoders.TestEncoders::test_inverse_transform_with_drop_invariant_raises_clean_error",
+   "tests._up_test_encoders.TestEncoders::test_inverse_uninitialized",
+   "tests._up_test_encoders.TestEncoders::test_inverse_wrong_feature_count",
+   "tests._up_test_encoders.TestEncoders::test_inverse_wrong_feature_count_drop_invariant",
+   "tests._up_test_encoders.TestEncoders::test_numbers_as_strings_with_numpy_output",
+   "tests._up_test_encoders.TestEncoders::test_one_hot_extra_handle_strategies_still_accepted",
+   "tests._up_test_encoders.TestEncoders::test_pipeline_without_pandas_output_completes"
+  ]
+ },
+ "I573": {
+  "pr": 574,
+  "issue": 573,
+  "files": [
+   "test_rankhot.py"
+  ],
+  "f2p": [
+   "tests._up_test_rankhot.TestRankHotHardening::test_transform_empty_frame"
+  ],
+  "p2p": [
+   "tests._up_test_rankhot.TestRankHotEncoder::test_categorical_naming",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_handle_missing_ignore",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_handle_missing_ignore_inverse_transform",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_handle_missing_value_still_gets_own_column",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_handle_nan_value",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_handle_pandas_categorical",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_invariant",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_inverse_transform",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_na_categorical",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_order",
+   "tests._up_test_rankhot.TestRankHotEncoder::test_unknown_value",
+   "tests._up_test_rankhot.TestRankHotHardening::test_inverse_round_trip_preserves_values_and_input",
+   "tests._up_test_rankhot.TestRankHotHardening::test_unknown_rank_row_decodes_to_nan"
+  ]
+ }
+}

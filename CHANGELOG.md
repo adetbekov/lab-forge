@@ -8,6 +8,17 @@ keeps them equal. A merge to `main` with a new version tags `v<version>` and pub
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-07
+
+### Changed
+- Default D8: before showing code, the repo's own linter must be clean on the files the change touched. On two
+  real-repo runs v0.5.0 left more new ruff errors than the bare agent (26 vs 0, 11 vs 6); with the rule the second
+  run gives 2, still 8 of 8 resolved, at $0.16 instead of $0.14 an issue. JEB-2538
+
+### Added
+- Bench cases `issues` (8 real upstream bugs, checked by the maintainers' tests) and `chain` (one feature over
+  four sessions with standing rules), a cross-vendor blind judge, and their results. JEB-2538
+
 ## [0.5.0] - 2026-11-08
 
 ### Added

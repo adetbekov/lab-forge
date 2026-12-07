@@ -1,0 +1,39 @@
+diff --git a/category_encoders/james_stein.py b/category_encoders/james_stein.py
+index d0fa3b8f..30c58547 100644
+--- a/category_encoders/james_stein.py
++++ b/category_encoders/james_stein.py
+@@ -219,12 +219,12 @@ def _fit(self, X, y, **kwargs):
+                 )
+             if y.isna().any():
+                 raise ValueError('The target column y must not contain missing values.')
+-            if np.max(unique) < 1:
++            if np.max(unique) != 1:
+                 raise ValueError(
+                     'The target column y must be binary with values {0, 1}. '
+                     'Value 1 was not found in the target.'
+                 )
+-            if np.min(unique) > 0:
++            if np.min(unique) != 0:
+                 raise ValueError(
+                     'The target column y must be binary with values {0, 1}. '
+                     'Value 0 was not found in the target.'
+diff --git a/category_encoders/woe.py b/category_encoders/woe.py
+index 671be8c6..511ed2d3 100644
+--- a/category_encoders/woe.py
++++ b/category_encoders/woe.py
+@@ -146,13 +146,13 @@ def _fit(self, X, y, **kwargs):
+             )
+         if y.isna().any():
+             raise ValueError('The target column y must not contain missing values.')
+-        if np.max(unique) < 1:
++        if np.max(unique) != 1:
+             msg = (
+                 'The target column y must be binary with values {0, 1}. '
+                 'Value 1 was not found in the target.'
+             )
+             raise ValueError(msg)
+-        if np.min(unique) > 0:
++        if np.min(unique) != 0:
+             msg = (
+                 'The target column y must be binary with values {0, 1}. '
+                 'Value 0 was not found in the target.'

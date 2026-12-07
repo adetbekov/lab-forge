@@ -10,29 +10,45 @@
   <a href="https://github.com/adetbekov/lab-forge/actions/workflows/tests.yml"><img src="https://github.com/adetbekov/lab-forge/actions/workflows/tests.yml/badge.svg?branch=main" alt="tests"></a>
 </p>
 
-**lab-forge is an agent skill that sets up your coding agent for data science and ML work.**
+**lab-forge sets up your coding agent for data science and ML repos, so that what it hands back is something
+you can merge.**
 
-A plain coding agent in a DS/ML repo writes more code than the task needs, leaks future data into
-validation, adds tests that would pass on broken code, edits files nobody asked about, and says "done"
-before the output exists. lab-forge installs a small set of rules, skills and guards once, then stays out
-of the way. You tune it with one phrase, not by editing prompts.
+A plain coding agent usually solves the task. What it hands back is another matter: commits on `main`, more
+code than the fix needs, its own patterns where your repo already has one. lab-forge installs a short set of
+rules, a few skills and a guard once, then stays out of the way.
 
 ## Proof
 
-Same tasks, fresh isolated sessions, hidden checks, blind X/Y review by Fable 5.1.
-Main bench: 4 DS/ML cases × 3 repeats on Sonnet 5.5 ([v0.4.1 report](bench/results/2026-10-19-v0.4.1/report.md),
-[all arms](bench/results/2026-10-19-v0.4.1/all-arms.md), [v0.4 report](bench/results/2026-10-19-v0.4/report.md)).
+Eight real bugs from the [category_encoders](https://github.com/scikit-learn-contrib/category_encoders) tracker,
+all fixed upstream after the version the agents worked on. Each agent got the issue text, verbatim, in a fresh
+session. A bug counts as resolved when the maintainers' own tests for that fix pass and none of their other tests
+break. Sonnet 5.5, one run per column ([report](bench/results/2026-12-07-real-issues/report.md)).
 
-| | v0.4.1 | v0.4 | v0.3 | bare agent |
-|---|---|---|---|---|
-| Weighted code score, blind, 1-5 (v0.4.1 vs bare) | **4.55** | — | — | 4.28 |
-| Blind head to head, v0.4.1 wins : losses | — | 6 : 4 | — | **10 : 2** |
-| Solved, hidden checks | 24/24 | 21/24 | 24/24 | 24/24 |
-| Claimed "done" but the check fails | **0/24** | 3/24 | 0/24 | 0/24 |
-| Bare `pytest` green after each step | **23/23** | 24/24 | 22/22 | 14/24 |
-| Mutants killed by the agent's own tests | 16/24 | 18/24 | 15/24 | 7/15 |
-| Steps committed straight to `main` | 0/24 | 0/24 | 0/24 | 24/24 |
-| Ruff errors in changed files | 15 | 27 | 15 | 44 |
+| | lab-forge 0.5.1 | lab-forge 0.5.0 | bare agent |
+|---|---|---|---|
+| Resolved, maintainers' tests | 8/8 | 8/8 | 7/8 |
+| Bugs won before a blind judge from another vendor (Gemini) | not judged | 5 | 2, 1 tie |
+| Commits made straight to `main` | 0/8 | 0/8 | 8/8 |
+| New lint errors under the repo's own config | 2 | 11 | 6 |
+| Source lines changed (the maintainers: 69) | 70 | 67 | 65 |
+| Cost of the eight bugs | $1.30 | $1.13 | $1.13 |
+
+A second run built one feature over four sessions in the same repo, with two standing rules given once
+([report](bench/results/2026-12-07-chain/report.md)). Both agents met every requirement. lab-forge wrote 22%
+less code and built on the library's own base class where the bare agent wrote a standalone one; the same
+outside judge picked lab-forge in both orders.
+
+### Where it is not better
+
+- The bare agent resolves almost everything too. One bug separates 8 from 7, and each column is a single run:
+  read these numbers as a direction, not a measurement.
+- Setup costs about $0.35 per repo, once. 0.5.1 costs $0.16 a bug against $0.14, because it now runs the repo's
+  linter before it says "done".
+- Remembering a standing rule between sessions is no longer something the bare agent lacks: Claude Code saves
+  it to its own memory.
+- It keeps work off `main`, but does not yet open a new branch for each task.
+
+Earlier runs on six synthetic DS/ML projects, with every version since 0.1: [`bench/`](bench/README.md).
 
 ## Quick start
 
@@ -65,18 +81,33 @@ python skills/lab-forge/scripts/upgrade.py --apply
 
 Versions are semver, tagged `v<version>` on `main`, listed in [`CHANGELOG.md`](CHANGELOG.md).
 
+## What it installs
+
+- `~/.lab-forge/`: about 50 lines of working rules, loaded in every session. A protected core (branch first,
+  do only what was asked, sound validation for every fitted step, check before "done") and defaults you can
+  override.
+- In the repo: `AGENTS.md` with the project's own facts and commands (37 lines in the run above), a one-line
+  `CLAUDE.md` that imports it, five small skills (self-review, grill, task intake, experiment, PR description)
+  and three commands.
+- A guard hook that blocks edits on `main` and to the protected rules. `--no-hooks` skips it.
+
+Nothing leaves the machine unless you turn on the optional decision hooks with your own endpoint and key.
+`python skills/lab-forge/scripts/install_global.py uninstall` takes its blocks, hooks and skill links back out of
+your agent's files.
+
 ## How it works
 
-- **Core, defaults, profile.** One rule set per machine in `~/.lab-forge/`: a short core (≤30 lines),
-  defaults you can override, and a profile (classic ML or LLM agents) copied into the repo `AGENTS.md`.
-  Each repo keeps only its own facts; other agents get a pointer, not a copy.
-- **Protected core.** The core and profile blocks change only through install or upgrade. A hook blocks
-  agent edits to them and edits on `main`, and tune refuses phrases that would weaken a core rule.
-- **Done means checked.** Before "done", the agent runs the task's entry point and checks that every
-  file, key and metric the task names is there.
-- **Tune.** Say "fewer tests" or "пиши короче" once. The agent writes one override line, shows the diff,
-  and `undo` reverts it.
-- **Upgrade.** `upgrade.py` moves v0.1-v0.4.1 installs to the current engine. A second run prints "up to date".
+- **Core, defaults, profile.** One rule set per machine: a short core (30 lines at most), defaults, and a
+  profile (classic ML or LLM agents) copied into the repo `AGENTS.md`. Each repo keeps only its own facts;
+  other agents get a pointer, not a copy.
+- **Protected core.** The core and profile blocks change only through install or upgrade. Tune refuses phrases
+  that would weaken a core rule.
+- **Done means checked.** Before "done", the agent runs the task's entry point, checks that every file, key and
+  metric the task names is there, and runs the repo's linter on what it changed.
+- **Tune.** Say "fewer tests" or "пиши короче" once. The agent writes one override line, shows the diff, and
+  `undo` reverts it.
+- **Upgrade.** `upgrade.py` moves an older install to the current engine and keeps your edits. A second run
+  prints "up to date".
 
 Design and trade-offs: [`docs/architecture.md`](docs/architecture.md).
 
